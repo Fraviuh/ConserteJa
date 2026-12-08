@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { Botao, Cartao, Linha, Tela, s, type NomeIcone } from '../../components/ui';
+import { Botao, Cartao, IconeSuave, Linha, Secao, Tela, s, type NomeIcone } from '../../components/ui';
 import { categoriaPorId } from '../../data/mock';
 import { useStore } from '../../data/store';
 import { cores, espaco, formatarReais } from '../../theme';
@@ -41,17 +41,17 @@ export default function Pagamento() {
         <Linha icone="document-text" texto={p.descricao} />
         <Linha icone="calendar" texto={`${p.data} às ${p.horario}`} />
         <Linha icone="location" texto={p.endereco} />
-        <View style={{ borderTopWidth: 1, borderColor: cores.borda, paddingTop: espaco.sm, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <View style={{ borderTopWidth: 1, borderColor: cores.borda, paddingTop: espaco.md, marginTop: espaco.xs, flexDirection: 'row', justifyContent: 'space-between' }}>
           <Text style={s.subtitulo}>Total</Text>
-          <Text style={s.subtitulo}>{formatarReais(cat.precoBase)}</Text>
+          <Text style={[s.subtitulo, { color: cores.primaria, fontSize: 20 }]}>{formatarReais(cat.precoBase)}</Text>
         </View>
       </Cartao>
 
-      <Text style={s.subtitulo}>Forma de pagamento</Text>
+      <Secao titulo="Forma de pagamento" />
       {formas.map((f) => (
         <Pressable key={f.id} onPress={() => setForma(f.id)}>
-          <Cartao style={{ flexDirection: 'row', alignItems: 'center', gap: espaco.md, borderColor: forma === f.id ? cores.primaria : cores.borda }}>
-            <Ionicons name={f.icone} size={24} color={cores.primaria} />
+          <Cartao style={{ flexDirection: 'row', alignItems: 'center', gap: espaco.md, borderWidth: 2, borderColor: forma === f.id ? cores.primaria : 'transparent' }}>
+            <IconeSuave icone={f.icone} />
             <View style={{ flex: 1 }}>
               <Text style={s.rotulo}>{f.nome}</Text>
               <Text style={s.suave}>{f.detalhe}</Text>
@@ -61,7 +61,7 @@ export default function Pagamento() {
         </Pressable>
       ))}
 
-      <Cartao style={{ backgroundColor: '#EEF3FF', borderColor: '#EEF3FF' }}>
+      <Cartao style={{ backgroundColor: cores.primariaClara }}>
         <Linha icone="shield-checkmark" texto="O valor fica reservado e só é repassado ao prestador quando o serviço for concluído." />
       </Cartao>
 

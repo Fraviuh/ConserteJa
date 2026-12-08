@@ -1,27 +1,34 @@
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { Text } from 'react-native';
-import { BadgeStatus, Cartao, Estrelas, Tela, s } from '../../../components/ui';
+import { AbasTexto, BadgeStatus, ItemLista, Tela, Titulo, s, type NomeIcone } from '../../../components/ui';
 import { categoriaPorId } from '../../../data/mock';
 import { CLIENTE_DEMO, useStore } from '../../../data/store';
 import { formatarReais } from '../../../theme';
 
 export default function PedidosCliente() {
   const { pedidos } = useStore();
-  const meus = pedidos.filter((p) => p.cliente === CLIENTE_DEMO);
+  const [aba, setAba] = useState('Em aberto');
+  const meus = pedidos.filter((p) => p.cliente === CLIENTE_DEMO && (aba === 'Em aberto' ? p.status !== 'concluido' : p.status === 'concluido'));
   return (
-    <Tela>
-      {meus.map((p) => (
-        <Cartao key={p.id} onPress={() => router.push(`/cliente/pedido/${p.id}`)}>
-          <Text style={s.subtitulo}>
-            {categoriaPorId(p.categoriaId).nome} · #{p.id}
-          </Text>
-          <Text style={s.suave}>
-            {p.data} às {p.horario} · {formatarReais(p.valor)}
-          </Text>
-          <BadgeStatus status={p.status} />
-          {p.avaliacao ? <Estrelas nota={p.avaliacao} tamanho={16} /> : null}
-        </Cartao>
-      ))}
+    <Tela topo>
+      <Titulo>Meus pedidos</Titulo>
+      <AbasTexto opcoes={['Em aberto', 'Concluídos']} valor={aba} onChange={setAba} />
+      {meus.length === 0 ? <Text style={s.suave}>Nada por aqui ainda.</Text> : null}
+      {meus.map((p) => {
+        const c = categoriaPorId(p.categoriaId);
+        return (
+          <ItemLista
+            key={p.id}
+            icone={c.icone as NomeIcone}
+            titulo={`${c.nome} · #${p.id}`}
+            subDestaque={formatarReais(p.valor)}
+            sub={`${p.data} às ${p.horario}${p.avaliacao ? ` · ${'★'.repeat(p.avaliacao)}` : ''}`}
+            onPress={() => router.push(`/cliente/pedido/${p.id}`)}
+            direita={<BadgeStatus status={p.status} />}
+          />
+        );
+      })}
     </Tela>
   );
 }
