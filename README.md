@@ -44,3 +44,8 @@ src/
 - Ligar a um backend real (ex.: Supabase) no lugar de `src/data/`.
 - Login real, upload real de fotos, mapas e notificações push.
 - Integração com gateway de pagamento (Pix/cartão com split).
+
+## Ver online
+
+A versão web do protótipo é publicada automaticamente no GitHub Pages a cada push na `main`:
+https://fraviuh.github.io/ConserteJa/
