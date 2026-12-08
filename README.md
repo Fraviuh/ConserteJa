@@ -1,14 +1,12 @@
-# ConserteJá — protótipo de apresentação
+# ConserteJá — MVP para validação
 
-Protótipo navegável da app ConserteJá, feito com **Expo (React Native)**. Usa **dados fictícios**: ainda não tem backend, login real nem pagamento real.
+Marketplace de reparos residenciais com **preço fechado**, feito com **Expo (React Native)**. Três frentes na mesma base:
 
-Tem três "apps" na mesma base:
+- **App Cliente:** cadastro com validação (CPF, celular, e-mail, termos), cartão ou Pix, busca e categorias com tabela de preços, novo pedido com fotos, data/horário e endereço por CEP ou localização, pagamento (cartão ou Pix), acompanhamento com linha do tempo, chat triplo, localização opcional, avaliação e central de suporte.
+- **App Prestador:** cadastro em etapas (dados, documentos, especialidades, raio, chave Pix), análise pelo Admin, pedidos da sua especialidade e região, aceitar/recusar, check-in/check-out, fotos, chat, avaliação do cliente, carteira com saldo real e solicitação de saque Pix, agenda editável.
+- **Painel Admin (web):** métricas calculadas dos dados, alertas, pedidos com chat triplo e intervenção como Suporte, chamados, aprovação/bloqueio de prestadores e clientes, finanças com aprovação de saques e comissão, equipe com papéis e permissões, comissão e termos de uso configuráveis.
 
-- **Cliente:** cadastro, categorias, novo pedido (descrição, fotos, data, endereço, valor), pagamento, acompanhamento com chat e avaliação.
-- **Prestador:** novos pedidos por perto, aceitar/recusar, check-in e check-out, fotos, chat, histórico, carteira com saque Pix e perfil.
-- **Admin:** dashboard, aprovação de prestadores, pedidos em tempo real e finanças.
-
-As telas conversam entre si: um pedido criado no Cliente aparece no Prestador e no Admin enquanto a app estiver aberta.
+Ainda **não há backend**: os dados ficam no `localStorage` do navegador e são compartilhados entre os três ambientes (e entre abas abertas). Pagamentos são simulados. Use **Resetar demo** na barra superior para voltar aos dados iniciais.
 
 ## Como rodar no seu computador (Windows)
 
@@ -28,25 +26,38 @@ As telas conversam entre si: um pedido criado no Cliente aparece no Prestador e 
 
 ```
 src/
-  app/            telas (cada arquivo é uma tela)
-    index.tsx       boas-vindas e escolha de perfil
-    cliente/        app do Cliente
-    prestador/      app do Prestador
-    admin/          painel Admin
-  components/ui.tsx componentes visuais (botões, cartões, chat...)
-  data/mock.ts      dados fictícios
-  data/store.tsx    estado compartilhado do protótipo
-  theme.ts          cores e formatação
+  app/                 telas (cada arquivo é uma tela)
+    index.tsx            acesso rápido aos três ambientes
+    cliente/             app do Cliente
+    prestador/           app do Prestador
+    admin/               painel Admin (menu lateral no desktop)
+  components/          componentes visuais, toasts, barra de ambiente, formulários
+  data/
+    tipos.ts             modelo de dados
+    catalogo.ts          categorias e tabela de preços
+    seed.ts              dados iniciais da operação piloto
+    store.tsx            base única + ações (persistida no localStorage)
+    consultas.ts         saldos, notas e métricas calculadas
+  lib/                 validações, formatação e recursos do navegador
+  theme.ts             cores e formatação
 ```
+
+## Contas de demonstração
+
+Senha de todas: `demo1234` (também há botões de entrada rápida nas telas de login).
+
+- Clientes: ana.souza@demo.conserteja.app, marcos.pereira@…, juliana.rocha@…
+- Prestadores: carlos.lima@… (Elétrica/Hidráulica, ativo), renata.alves@… (Climatização, ativa), joao.batista@… (Montagem, em análise), paulo.henrique@… (documentos pendentes)
+- Cartão de teste: 4111 1111 1111 1111. Cartões terminados em 0002 são recusados.
 
 ## Próximos passos
 
-- Ligar a um backend real (ex.: Supabase) no lugar de `src/data/`.
-- Login real, upload real de fotos, mapas e notificações push.
-- Integração com gateway de pagamento (Pix/cartão com split).
+- Ligar a um backend real (ex.: Supabase): cada ação de `src/data/store.tsx` vira uma chamada de API.
+- Autenticação real, armazenamento de fotos/documentos em nuvem, mapas e notificações push.
+- Integração com gateway de pagamento (Pix/cartão com split e repasse automático).
 
 ## Ver online (Vercel)
 
-A versão web do protótipo é publicada na **Vercel** a cada push na `main`. A configuração está em `vercel.json`: a Vercel roda `npx expo export --platform web` e publica a pasta `dist`.
+A versão web é publicada na **Vercel** a cada push na `main`. A configuração está em `vercel.json`: a Vercel roda `npx expo export --platform web` e publica a pasta `dist`.
 
 Para ligar pela primeira vez: em https://vercel.com, clique em **Add New → Project**, importe o repositório `ConserteJa` do GitHub e confirme (as configurações já vêm do `vercel.json`).
