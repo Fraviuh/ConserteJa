@@ -1,43 +1,27 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
-import { Pressable, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { s, type NomeIcone } from '../components/ui';
+import { Text, View } from 'react-native';
+import { ItemLista, Radar, Tela, s, type NomeIcone } from '../components/ui';
 import { cores, espaco } from '../theme';
 
-const perfis: { rota: '/cliente/cadastro' | '/prestador' | '/admin'; titulo: string; texto: string; icone: NomeIcone }[] = [
-  { rota: '/cliente/cadastro', titulo: 'Sou Cliente', texto: 'Preciso de um conserto ou serviço em casa', icone: 'home' },
-  { rota: '/prestador', titulo: 'Sou Prestador', texto: 'Quero receber pedidos de serviço perto de mim', icone: 'construct' },
-  { rota: '/admin', titulo: 'Painel Admin', texto: 'Visão da empresa: aprovações, pedidos e finanças', icone: 'stats-chart' },
+const perfis: { rota: '/cliente/cadastro' | '/prestador' | '/admin'; titulo: string; texto: string; icone: NomeIcone; cor: string }[] = [
+  { rota: '/cliente/cadastro', titulo: 'Sou Cliente', texto: 'Preciso de um conserto em casa', icone: 'home', cor: cores.primaria },
+  { rota: '/prestador', titulo: 'Sou Prestador', texto: 'Quero receber pedidos perto de mim', icone: 'construct', cor: cores.destaque },
+  { rota: '/admin', titulo: 'Painel Admin', texto: 'Aprovações, pedidos e finanças', icone: 'stats-chart', cor: cores.sucesso },
 ];
 
 export default function BoasVindas() {
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: cores.primaria }}>
-      <View style={{ flex: 1, padding: espaco.xl, justifyContent: 'center', gap: espaco.lg, maxWidth: 520, width: '100%', alignSelf: 'center' }}>
-        <View style={{ alignItems: 'center', gap: espaco.sm, marginBottom: espaco.xl }}>
-          <View style={{ backgroundColor: '#fff', borderRadius: 24, padding: 18 }}>
-            <Ionicons name="build" size={48} color={cores.destaque} />
-          </View>
-          <Text style={{ fontSize: 36, fontWeight: '900', color: '#fff' }}>ConserteJá</Text>
-          <Text style={{ color: '#DCE6FF', fontSize: 16, textAlign: 'center' }}>Serviços para sua casa, com quem entende, na hora que você precisa.</Text>
-        </View>
-        {perfis.map((p) => (
-          <Pressable
-            key={p.rota}
-            onPress={() => router.push(p.rota)}
-            style={({ pressed }) => [s.cartao, { flexDirection: 'row', alignItems: 'center', gap: espaco.md, opacity: pressed ? 0.8 : 1 }]}
-          >
-            <Ionicons name={p.icone} size={28} color={cores.primaria} />
-            <View style={{ flex: 1 }}>
-              <Text style={s.subtitulo}>{p.titulo}</Text>
-              <Text style={s.suave}>{p.texto}</Text>
-            </View>
-            <Ionicons name="chevron-forward" size={20} color={cores.textoSuave} />
-          </Pressable>
-        ))}
-        <Text style={{ color: '#DCE6FF', textAlign: 'center', fontSize: 12, marginTop: espaco.lg }}>Protótipo de apresentação · dados fictícios</Text>
+    <Tela topo>
+      <View style={{ alignItems: 'center', gap: espaco.sm, marginTop: espaco.lg }}>
+        <Radar icone="build" tamanho={220} />
+        <Text style={[s.titulo, { fontSize: 32, marginTop: espaco.md }]}>ConserteJá</Text>
+        <Text style={[s.suave, { textAlign: 'center', fontSize: 15, maxWidth: 300 }]}>Serviços para sua casa, com quem entende, na hora que você precisa.</Text>
       </View>
-    </SafeAreaView>
+      <Text style={[s.subtitulo, { marginTop: espaco.md }]}>Como você quer entrar?</Text>
+      {perfis.map((p) => (
+        <ItemLista key={p.rota} icone={p.icone} corDestaque={p.cor} titulo={p.titulo} sub={p.texto} onPress={() => router.push(p.rota)} />
+      ))}
+      <Text style={[s.suave, { textAlign: 'center', fontSize: 12 }]}>Protótipo de apresentação · dados fictícios</Text>
+    </Tela>
   );
 }

@@ -1,34 +1,36 @@
 import { router } from 'expo-router';
-import { Text } from 'react-native';
-import { BadgeStatus, Botao, Cartao, Estrelas, Linha, Tela, Titulo, s } from '../../../components/ui';
-import { cores } from '../../../theme';
+import { Text, View } from 'react-native';
+import { Avatar, Botao, Cartao, Estrelas, Linha, Secao, Tela, s } from '../../../components/ui';
+import { cores, espaco } from '../../../theme';
 
 export default function PerfilPrestador() {
   return (
-    <Tela>
-      <Titulo sub="Prestador verificado · Campinas">Carlos Lima</Titulo>
+    <Tela topo>
+      <View style={{ alignItems: 'center', gap: espaco.sm, marginTop: espaco.sm }}>
+        <Avatar nome="Carlos Lima" tamanho={88} cor={cores.destaque} />
+        <Text style={s.titulo}>Carlos Lima</Text>
+        <Text style={s.suave}>Prestador verificado · Campinas</Text>
+        <Estrelas nota={5} tamanho={18} />
+        <Text style={[s.suave, { fontSize: 12 }]}>4,9 de média em 132 serviços</Text>
+      </View>
+      <Secao titulo="Especialidades e área" />
       <Cartao>
-        <Estrelas nota={5} tamanho={20} />
-        <Text style={s.suave}>4,9 de média em 132 serviços</Text>
+        <Linha icone="water-outline" texto="Hidráulica" />
+        <Linha icone="flash-outline" texto="Elétrica" />
+        <Linha icone="map-outline" texto="Raio de atendimento: 10 km do Centro" />
       </Cartao>
+      <Secao titulo="Agenda" />
       <Cartao>
-        <Text style={s.subtitulo}>Especialidades e área</Text>
-        <Linha icone="water" texto="Hidráulica" />
-        <Linha icone="flash" texto="Elétrica" />
-        <Linha icone="map" texto="Raio de atendimento: 10 km do Centro" />
+        <Linha icone="calendar-outline" texto="Seg a Sex · 08:00 às 19:00" />
+        <Linha icone="calendar-clear-outline" texto="Sábado · 08:00 às 12:00" />
       </Cartao>
+      <Secao titulo="Configurações" />
       <Cartao>
-        <Text style={s.subtitulo}>Agenda</Text>
-        <Linha icone="calendar" texto="Seg a Sex · 08:00 às 19:00" />
-        <Linha icone="calendar-outline" texto="Sábado · 08:00 às 12:00" />
+        <Linha icone="business-outline" texto="Dados bancários · Pix carlos@exemplo.com" />
+        <Linha icone="document-attach-outline" texto="Documentos" direita={<Text style={{ color: cores.sucesso, fontWeight: '700' }}>Aprovados</Text>} />
+        <Linha icone="help-buoy-outline" texto="Suporte" />
       </Cartao>
-      <Cartao>
-        <Text style={s.subtitulo}>Configurações</Text>
-        <Linha icone="business" texto="Dados bancários · Pix carlos@exemplo.com" />
-        <Linha icone="document-attach" texto="Documentos" direita={<Text style={{ color: cores.sucesso, fontWeight: '700' }}>Aprovados</Text>} />
-        <Linha icone="help-buoy" texto="Suporte" />
-      </Cartao>
-      <Botao titulo="Sair" variante="secundario" onPress={() => router.replace('/')} />
+      <Botao titulo="Sair" icone="log-out-outline" variante="secundario" onPress={() => router.replace('/')} />
     </Tela>
   );
 }

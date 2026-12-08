@@ -1,15 +1,10 @@
 import { Stack } from 'expo-router';
-import { cores } from '../../theme';
+import { opcoesPilha } from '../../components/ui';
 
 export default function ClienteLayout() {
   return (
     <Stack
-      screenOptions={{
-        headerTintColor: cores.primaria,
-        headerTitleStyle: { color: cores.texto, fontWeight: '700' },
-        contentStyle: { backgroundColor: cores.fundo },
-        headerBackTitle: 'Voltar',
-      }}
+      screenOptions={opcoesPilha}
     >
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="cadastro" options={{ title: 'Criar conta' }} />
