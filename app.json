@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "ConserteJ\u00e1",
+    "name": "ConserteJá",
     "slug": "conserteja",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -25,6 +25,9 @@
     "scheme": "conserteja",
     "plugins": [
       "expo-router"
-    ]
+    ],
+    "experiments": {
+      "baseUrl": "/ConserteJa"
+    }
   }
 }
