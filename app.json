@@ -25,9 +25,6 @@
     "scheme": "conserteja",
     "plugins": [
       "expo-router"
-    ],
-    "experiments": {
-      "baseUrl": "/ConserteJa"
-    }
+    ]
   }
 }

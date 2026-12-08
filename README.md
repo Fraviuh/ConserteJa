@@ -45,7 +45,8 @@ src/
 - Login real, upload real de fotos, mapas e notificações push.
 - Integração com gateway de pagamento (Pix/cartão com split).
 
-## Ver online
+## Ver online (Vercel)
 
-A versão web do protótipo é publicada automaticamente no GitHub Pages a cada push na `main`:
-https://fraviuh.github.io/ConserteJa/
+A versão web do protótipo é publicada na **Vercel** a cada push na `main`. A configuração está em `vercel.json`: a Vercel roda `npx expo export --platform web` e publica a pasta `dist`.
+
+Para ligar pela primeira vez: em https://vercel.com, clique em **Add New → Project**, importe o repositório `ConserteJa` do GitHub e confirme (as configurações já vêm do `vercel.json`).
